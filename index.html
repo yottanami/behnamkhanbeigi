@@ -133,11 +133,6 @@
     body {
       margin: 0;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(1100px 520px at 78% -12%, rgba(201, 162, 39, 0.10), transparent 60%),
-        radial-gradient(900px 620px at -12% 36%, rgba(38, 52, 94, 0.30), transparent 60%);
-      background-repeat: no-repeat;
-      background-attachment: fixed;
       color: var(--text);
       font-family: var(--sans);
       font-size: 17px;
@@ -195,9 +190,8 @@
 
     .role {
       color: var(--gold);
-      font-size: 0.8rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
       margin: 0 0 1.6rem;
     }
 
@@ -212,11 +206,10 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       color: var(--text);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      transition: border-color 0.25s ease;
     }
     .latest-hero:hover {
       border-color: var(--gold);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
       text-decoration: none;
     }
 
@@ -227,9 +220,7 @@
       object-fit: cover;
       border-radius: 12px;
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-      transition: transform 0.3s ease;
     }
-    .latest-hero:hover .latest-art { transform: scale(1.015); }
     .latest-art-wrap::after {
       content: "";
       position: absolute;
@@ -242,9 +233,8 @@
     .latest-info { display: flex; flex-direction: column; align-items: flex-start; }
     .eyebrow {
       color: var(--gold);
-      font-size: 0.78rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
       margin: 0 0 0.9rem;
     }
     .latest-title {
@@ -347,7 +337,9 @@
       text-align: center;
     }
     .contact-card p { margin: 0.3rem 0; }
-    .contact-email { font-size: 1.25rem; font-family: var(--serif); }
+    /* Wraps rather than running past the card on a phone (ideas#1134). */
+    .contact-email { font-size: 1.25rem; font-family: var(--serif); overflow-wrap: anywhere; }
+    @media (max-width: 420px) { .contact-email { font-size: 1.05rem; } }
     .contact-socials { margin-top: 1.3rem; display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
 
     /* ---------- Footer ---------- */
@@ -414,16 +406,16 @@
             <img class="latest-art" src="images/artwork/6769398385.jpg" alt="Cover art for Bittersweet" width="600" height="600" />
           </div>
           <div class="latest-info">
-            <p class="eyebrow" data-i18n="latestRelease">Latest Release</p>
+            <p class="eyebrow" data-i18n="latestRelease">Latest release</p>
             <h2 class="latest-title">Bittersweet</h2>
             <p class="latest-date"><span data-i18n="single">Single</span> &middot; <time datetime="2026-05-15" data-date="2026-05-15" data-date-mode="full">May 15, 2026</time></p>
-            <span class="btn btn-gold"><span aria-hidden="true">&#9654;</span>&nbsp;<span data-i18n="listenBtn">Listen everywhere</span></span>
+            <span class="btn btn-gold"><span aria-hidden="true">&#9654;&#xFE0E;</span>&nbsp;<span data-i18n="listenBtn">Listen everywhere</span></span>
           </div>
         </a>
         <!-- LATEST:END -->
 
         <div class="more">
-          <div class="section-head"><h2 class="section-title" data-i18n="moreWorks">More Works</h2></div>
+          <div class="section-head"><h2 class="section-title" data-i18n="moreWorks">More works</h2></div>
           <ul class="works-list">
             <!-- RELEASES:START -->
             <li class="work">
@@ -456,7 +448,7 @@
       </section>
 
       <section class="block" id="listen" aria-label="Listen on all platforms">
-        <div class="section-head"><h2 class="section-title" data-i18n="listenHeading">Listen Everywhere</h2></div>
+        <div class="section-head"><h2 class="section-title" data-i18n="listenHeading">Listen everywhere</h2></div>
         <div class="platforms">
           <a class="platform" href="https://open.spotify.com/artist/4h2cXpWD3zRDB2jwiL5jP6" target="_blank" rel="noopener">Spotify</a>
           <a class="platform" href="https://music.apple.com/artist/behnam-khanbeigi/1814358514" target="_blank" rel="noopener">Apple Music</a>
@@ -494,11 +486,11 @@
           _dir: "ltr",
           name: "Behnam Khanbeigi",
           role: "Composer & Producer",
-          latestRelease: "Latest Release",
+          latestRelease: "Latest release",
           single: "Single",
           listenBtn: "Listen everywhere",
-          moreWorks: "More Works",
-          listenHeading: "Listen Everywhere",
+          moreWorks: "More works",
+          listenHeading: "Listen everywhere",
           contact: "Contact",
           getInTouch: "Get in touch",
           toggle: "فارسی",
