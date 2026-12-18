@@ -339,7 +339,10 @@
     .contact-card p { margin: 0.3rem 0; }
     /* Wraps rather than running past the card on a phone (ideas#1134). */
     .contact-email { font-size: 1.25rem; font-family: var(--serif); overflow-wrap: anywhere; }
-    @media (max-width: 420px) { .contact-email { font-size: 1.05rem; } }
+    @media (max-width: 420px) {
+      .contact-card { padding-inline: 1rem; }
+      .contact-email { font-size: 1rem; }
+    }
     .contact-socials { margin-top: 1.3rem; display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
 
     /* ---------- Footer ---------- */
