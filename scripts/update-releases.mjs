@@ -86,7 +86,7 @@ function renderCard(t) {
                 <img class="work-thumb" src="${t.artwork}" alt="" width="120" height="120" loading="lazy" />
                 <span class="work-title">${escapeHtml(t.title)}</span>
                 <span class="work-year"><time datetime="${t.releaseDate}" data-date="${t.releaseDate}" data-date-mode="year">${t.releaseDate.slice(0, 4)}</time></span>
-                <span class="work-cta" aria-hidden="true">&#8599;</span>
+                <span class="work-cta" aria-hidden="true">&#8599;&#xFE0E;</span>
               </a>
             </li>`;
 }
