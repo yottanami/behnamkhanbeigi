@@ -305,14 +305,14 @@
     }
     .work-title { font-family: var(--serif); font-size: 1.2rem; }
     .work-year { color: var(--muted); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-    /* The arrow from Menlo (iOS, macOS) or DejaVu Sans Mono (Linux): one
-       design, Vera's, so it's the same size everywhere.  Georgia has no
-       U+2197, and the fallback iOS picked drew it at about half the year's
-       height, sitting low (ideas#1164). */
-    .work-cta { color: var(--gold); font-family: Menlo, "DejaVu Sans Mono", monospace; font-size: 1.65rem; line-height: 1; position: relative; top: -0.36em; opacity: 0.65; transition: opacity 0.2s ease; }
-    /* Menlo (Apple's WebKit) draws the arrow higher in its line than DejaVu
-       Sans Mono does, so it needs less of a lift to centre on the year. */
-    @supports (font: -apple-system-body) { .work-cta { top: -0.145em; } }
+    .work-cta { color: var(--gold); font-size: 1.05rem; opacity: 0.65; transition: opacity 0.2s ease; }
+    /* Apple's WebKit draws U+2197 from the system font at about half the
+       year's height, sitting low; Menlo's arrow matches the year, lifted onto
+       its centre.  Elsewhere the page sans already draws it right
+       (ideas#1164).  The box keeps the old width, so titles don't wrap. */
+    @supports (font: -apple-system-body) {
+      .work-cta { display: inline-block; width: 0.875rem; text-align: center; font-family: Menlo, monospace; font-size: 1.65rem; line-height: 1; position: relative; top: -0.145em; }
+    }
     .work-link:hover .work-cta { opacity: 1; }
 
     /* ---------- Listen / platforms ---------- */
