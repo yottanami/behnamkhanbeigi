@@ -72,10 +72,10 @@ function renderLatest(t) {
             <img class="latest-art" src="${t.artwork}" alt="Cover art for ${escapeHtml(t.title)}" width="600" height="600" />
           </div>
           <div class="latest-info">
-            <p class="eyebrow" data-i18n="latestRelease">Latest Release</p>
+            <p class="eyebrow" data-i18n="latestRelease">Latest release</p>
             <h2 class="latest-title">${escapeHtml(t.title)}</h2>
             <p class="latest-date"><span data-i18n="single">Single</span> &middot; <time datetime="${t.releaseDate}" data-date="${t.releaseDate}" data-date-mode="full">${formatDate(t.releaseDate)}</time></p>
-            <span class="btn btn-gold"><span aria-hidden="true">&#9654;</span>&nbsp;<span data-i18n="listenBtn">Listen everywhere</span></span>
+            <span class="btn btn-gold"><span aria-hidden="true">&#9654;&#xFE0E;</span>&nbsp;<span data-i18n="listenBtn">Listen everywhere</span></span>
           </div>
         </a>`;
 }
